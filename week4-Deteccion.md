@@ -4,7 +4,8 @@
     Utiliza el gradiente en cada uno de los pixeles como informacion basica
     
 Gradiente
-    60
+
+![](https://k61.kn3.net/9/1/2/9/5/C/F13.png)
     
     Cambio en la intensidad de la imagen en una cierta direccion 
         Aquella direccion donde el cambio de intensidad es maximo
@@ -19,7 +20,9 @@ Gradiente
         Los gradientes pueden tener misma dir pero distinta magnitud por ejemplo
     
 Calculo del gradiente
-61
+
+![](https://k60.kn3.net/F/A/8/F/7/0/E69.png)
+
     El gradiente se puede calcular de formas diferentes
         En HOG se calcula a partir de la dif de intensidad de los pixeles vecinos en direcciones
             Vertical
@@ -35,7 +38,8 @@ Calculo del gradiente
         para cada pixel de la img se pueden calcular 
             nos dan informacion local alrededor de ese pixel 
 
-62
+![](https://k60.kn3.net/4/A/8/B/3/D/78F.png)
+
 A partir de las diferencias en horizontal y vertical
     se pueden calcular las orientacion y magnitud global del gradiente
     pasamos estos valores al eje de coordenadas 
@@ -49,7 +53,8 @@ A partir de las diferencias en horizontal y vertical
                 
 Esta informacion de cada pixel de la imagen nos da una inform global de la imagen
 
-63
+![](https://k60.kn3.net/5/3/A/A/5/C/A10.png)
+
     Podemos tener valores altos en cada pixel situado en la silueta de la persona
         mayor cambio de intensidad en la dir horizontal
     O en los cambios de ropa
