@@ -473,9 +473,9 @@ A partir de los resultados del clasificador construiremos la matriz de confusion
         dos medidas nuevas 
     la Curva ROC nos ayudara a decidir los mejores parametros para nuestro clasificador
     
-39    
+![](https://k61.kn3.net/B/F/2/1/4/E/3B7.png)    
 
-40
+![](https://k61.kn3.net/2/2/A/7/9/9/73E.png])
 
 Sensibilidad (Sensitivity o true positive rate)
 
@@ -484,18 +484,20 @@ Sensibilidad (Sensitivity o true positive rate)
             los reales positivos partidos entre la suma del total de instancias reales de la clase
         Osea q analiza la primera fila de la matriz de confusion
 
-41
+![](https://k60.kn3.net/A/E/D/6/4/3/068.png)
 
 Especificidad (Specifity o 1-False positive rate)
     Mide la eficiencia en la clasifcacion de todos los elementos q no son de la clase
         Se calcula cuantitativamente en un cociente entre
             los reales negativos partidos por la suma del total de todas las instancias reales q tenemos en la otra clase
-        Osea q analiza la segunda fila de la matriz de confusion    
-42
+        Osea q analiza la segunda fila de la matriz de confusion 
+   
+![](https://k60.kn3.net/4/5/D/5/9/0/37A.png)
 
 Resumen de la matriz de confusion
 
-43
+![](https://k61.kn3.net/2/5/E/4/5/B/AE8.png)
+
     La diagonal de la matriz de confusion se relaciona con la exactitud 
     La primra columna servia para el calculo de la precision
     La sensibilidad se calcula sobre la primera fila de la matriz de confusion
@@ -503,9 +505,9 @@ Resumen de la matriz de confusion
  
 Ejercicios
 
-44
-45
-46
+![](https://k60.kn3.net/7/B/9/2/B/B/BD2.png)
+![](https://k61.kn3.net/0/C/2/4/D/F/C5C.png)
+![](https://k61.kn3.net/A/1/5/C/B/6/E15.png)
 
 ¿Como podemos usar estas medidas para fijar los mejores parametros para nuestro clasif?
 
@@ -513,21 +515,23 @@ Ejercicios
         umbral que va a determinar la decision entre ser o no ser de la clase
         Si suponemos la frontera entre ser o no ser persona podemos imaginar una sit como la sgte
         
-        47
+![](https://k61.kn3.net/B/0/6/7/2/2/9A1.png)
         
     La variacion de un parametro permite aprox la frontera de decision hacia la clase persona
         si aumentamos la especifidad y disminuimos la sensibilidad ( en este caso )
         
     En cambio si alejamos la frontera de la decision de la clase persona entonces
         disminuiremos la especifdad y aumentaremos la sensibilidad 
-48   
+
+![](https://k61.kn3.net/E/B/8/C/2/F/016.png)
 
 Cada umbral determinara un clasificador diferente
     La variacion de estos parametros nso determinara una familia de clasif
         cuyos resultados pueden ser estudiados globalmente 
      
 Curvas ROC
-49
+
+![](https://k61.kn3.net/7/0/B/8/F/1/EE5.png)
 
 A partir de estas medidas se puede construir una representacion q describe el comportam del clasif
     en funcion del umbral de discriminacion
@@ -542,8 +546,8 @@ A partir de estas medidas se puede construir una representacion q describe el co
                 
 Ejemplo
 
-50
-51
+![](https://k61.kn3.net/3/C/E/6/2/C/274.png)
+![](https://k61.kn3.net/B/8/F/F/E/4/8D4.png)
 
 Uniendo todos los ptos de los clasifiacdores obtenemos la curva ROc
 
@@ -556,7 +560,7 @@ Uniendo todos los ptos de los clasifiacdores obtenemos la curva ROc
 
 Vamos a estudiar la evaluacion del rendimiento de TODO el detector
 
-52
+![](https://k61.kn3.net/D/4/2/A/2/6/BE3.png)
 
     Antes solo habiamos evaluado el rendimiento del clasificador 
     Para aprender a evaluar el resultado final del detector:
@@ -571,7 +575,8 @@ Vamos a estudiar la evaluacion del rendimiento de TODO el detector
         construiremos la curva de tasa de error vs falsos positivos por imagenes
         calculcaremos el area bajo esta curva como indicador global
         
-      53  
+![](https://k60.kn3.net/1/D/1/E/2/E/66E.png)
+
 El resultado global de cualquier sistema detector 
     es una o varias ventanas dentro de la img dada
         nos referimos a esta ventana como ventana detectada Vdt 
@@ -585,7 +590,7 @@ El resultado global de cualquier sistema detector
 Una ventana detectada sera correcta si su grado de solapamiento con una ventana del ground truth
     es suficiente
     
-54    
+![](https://k60.kn3.net/0/6/5/8/4/E/C2D.png)    
     
     Dada dos ventanas con potencial de solapamiento
         Ventana Detectada ->  Vdt
@@ -601,7 +606,8 @@ Una ventana detectada sera correcta si su grado de solapamiento con una ventana 
         Para determinar si el solapam es suficiente ,loharemos con un umbral
             ES usual asumir un umbral de 0.5
             
-55            
+![](https://k61.kn3.net/3/E/8/0/8/0/70D.png)      
+      
 El umbral de solapamiento entre las ventanas detec y las ventanas del ground truth 
     viene dado por el cociente entre la interseccion de las 2 ventana y la union de estas 
     El cociente es el parametro S
@@ -618,7 +624,7 @@ El umbral de solapamiento entre las ventanas detec y las ventanas del ground tru
      
 Diferente tipo de falsos positivos que puede devolver un detector
 
-56
+![](https://k61.kn3.net/3/C/F/8/7/5/A52.png)
 
     Los mas claros son aquellos en los q no hay solapamiento con el ground truth
     EN los que existe solapamiento pero no suficiente   
@@ -628,7 +634,9 @@ Diferente tipo de falsos positivos que puede devolver un detector
         El resto como faslso positivos (penalizando el comport global del detector)
         
 Medidas que cuantifiquen las detecciones
-57
+
+![](https://k61.kn3.net/A/7/4/C/A/3/156.png)
+
     Tasa de deteccion: 
         La razon entre el num de buenas detecciones y el num total de objtos total del ground truth
         Se calcula globalmente sobre las ventanas 
@@ -643,7 +651,8 @@ Medidas que cuantifiquen las detecciones
     Todas estas medidas se calculan a partir de un umbral de solap fijado a priori
     
 Comparacion del rendimiento de distintos detectores
-58
+
+![](https://k60.kn3.net/0/1/D/4/A/4/6DC.png)
 
     La comparacion habitual es la q representa la tasa de error vs la tasa de falsos pos por img
     Esta grafica introduce el efecto de los paramteros del clasiifacdor
