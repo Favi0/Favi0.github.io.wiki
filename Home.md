@@ -1,1 +1,6 @@
-Welcome to the Favi0.github.io wiki!
+Wiki de Favio
+
+## Notas del curso de detección de objetos de UAB-Coursera
+
+## Notas del curso de DeepLearning.ai 1 
+
