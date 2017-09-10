@@ -83,6 +83,7 @@ Vamos a ver como la informacion del gradiente local a c/u de los pixeles
 1
 
 Sabemos que el gradiente nos proporciona informacion sobre los cambios de intensidad en la img
+
     Sabemos que en cada pixel el gradiente se caract por su magnitud y su orientacion
     Como se ve en la imagen , el gradiente nos permite obtener info valiosa sobre la forma de un obj
         ya q valores altos en la magnitud del gradiente se corresponden con el contorno de los objetos
