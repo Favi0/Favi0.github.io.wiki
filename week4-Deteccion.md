@@ -337,4 +337,114 @@ Resumen de parametros de la version final del descriptor
     Se puede calcular como n=num_de_bloques*num_celdas/bloques*num_intervalos_Histogramas
     el resultado final depende del numero de bloques q podamos colocar en la imagen
         el numero de bloques se puede calcular en la dir horizontal y vertical con una formula
+   
+### Support Vector Machine - conceptos basicos
+
+Support vector machines - intuicion
+
+18
+
+    La regresion logisitca nos permitia distinguir de forma lineal lo que era un peaton de lo q no
+        la solucion en un clasific lineal siempre es un hiperplano 
+            permite separar las muestras en el espacio de caracteristicas en 2 regioens diferentes
+            en el caso de 2D , la frontera sera una linea , para 3D un plano , mas dim un hiperplano
+            
+19
+
+    no existe una unica manera de trazar estas lineas de separacion de hiperplanos entre clases
+        en el caso concreto q tengamos 2 clases y 2D , podemos trazar de varias formas las lineas
+            segun el criterio
+            
+    entonces existen 2 grandes formas de atacar el problema dentro de la disciplina de reconc de patrones
+        Modelo generativos : construyen la frontera de separacion entre clases a partir de estimar las funcion de densidad deprobabilidad q podemos asociar a cada clase
+            ejemplos: Naive Bayes , analisis discriminante de fisher
+            
+        Modelos discriminativos : tratan de clasificar las muestras sin generar funciones de densidad de prob de las clases
+            encuentran la frontera a partir de un cjto de entrenamiento suficientem representativo
+                ejemplos : regresion logistica, Redes neuronales , SVM
+                
+20
+
+Las SVM son sistemas de clasificacion binarios 
+    nos permiten distinguir entre 2 clases
+    son clasificadores lineales
+        su solucion se basa en encontrar el margen maximo entre 2 clases
+            a partir de vectores determinados conocidos como VECTORES DE SOPORTES
+        Al ser lineal , la solucion sera SIEMPRE un hiperplano que divida el espacio de caract en 2 regiones disjuntas
         
+    en el caso particular de 2D esta solucion sera una linea recta   
+    
+21
+
+¿Como encontramos esta linea o hiperplano?
+    a diferencia de los modelos generativos , la SVM no calcula la func de densidad de prob de clase
+        sino q encuentra la frontera de separacion a partir de las muestras de entrenamiento
+        solo tiene en cuenta un numero limitado de estas muestras del cjto de entrenamiento
+            estas muestras se denominan VECTORES DE SOPORTES ( para cada clase q tengamos )
+
+22
+
+Los vectores de soporte son elegidos de manera que la distancia (el margen entre los planos)
+    sea maximo , implica que buscamos enconrtar la region entre vectores de soportes
+        mas amplia posible q esté vacia de muestras de entrenamiento de cualquiera de las clases
+    entonces el plano intermedio sera la solucion del SVM
+        se puede decir q es una solucion a un problema de optimizacion 
+            osea que queremos optimizar el margen entre las 2 clases 
+            
+23 
+
+Cualquier eleccion alternativa de los vectores de  soportes
+    nos dara una soluc alternativa y dif al hiperplano q permiet separar las 2 clases
+        pero si no esla soluc mas optima ,tendremos un margen mas estreceho 
+            y tendremos un margen de seguridad menor en la clasif de muestras mas prox a la frontera entre clases
+            
+24
+
+Propiedades de las SVM    
+
+    la manera en que la SVM encuentra la soluc a partir del uso de vectores de soportes le proporciona algunas propiedades:
+    
+  1)  Si desplazamos los vectores de soportes , la solucion q se encuentra como result de la optimizacion del margen
+        va a cambiar 
+        
+25    
+
+    2) como los Vectores de soporte son los unicos q contribuyen a la decision
+        si desplazamos las muestras q no son vectores de soporte la soluc del SVM no cambia 
+        
+        esta propiedad lo hace robusto conrta el overfitting 
+        
+26
+
+nos podemos preguntar si este modelo no es lo suficientemente restrictivo 
+    para ver si se pueden obtener buenos resultados en conjuntos reales
+        osea conjuntos que no sean linealmente separables y con solapamiento entre clases
+        
+    tenemos 2 alternativas para estos casos
+        
+        POr un lado se permite cierto solapamiento de clases a partir de relejar la condicion del margen
+        Por otro lado se extiende el modelo de forma que pueda trabajar en cjtos no linealmente separables 
+            Transformando el espacio de caracteristicas en otro que SI lo es
+                esto se conoce como Kernel Trick
+                
+27
+
+Relajacion de la condicion de margen
+    Implica q permitimos q algunas muestas esten dentro de la region q nos define el margen entre las 2 clases
+        e incluso que queden incrrectamente clasificadas 
+        esto permite que el SVM sea robusto al ruido asociado a estas muestras 
+            cierta tolerancia a errores de clasificacion
+            esto implica el uso de variables de slack y factores de regularizacion 
+            
+28
+
+Para conjuntos que no son linealmente separables se usa el Kernel Trick
+    mapeamos el cjto de caracteristicas desde el espacio de caracteristicas original
+        osea donde los datos no son linealmente separables
+    a otro espacio de caracteristicas de dimension superior en el q los datos son linealmente separa
+    
+    en el nuevo espacio podemos aplicar el SVM de forma estandar
+    
+    no es necesario encontrar la transformacion entre espacios de caracteristicas 
+        ya que la formulacion matematica del SVM nos facilita el trabajo
+            solo hay que definir el producto escalar del kernel      
