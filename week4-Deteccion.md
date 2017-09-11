@@ -80,7 +80,7 @@ Vamos a ver como la informacion del gradiente local a c/u de los pixeles
     se puede agregar en forma de histogramas calculados en diferentes areas de la imagen
     en un video posterior veremos como combinar los histogramas para obtener el descriptor HOG
     
-1
+![](https://k60.kn3.net/C/5/7/9/E/8/5DA.png)
 
 Sabemos que el gradiente nos proporciona informacion sobre los cambios de intensidad en la img
 
@@ -105,7 +105,7 @@ Sabemos que el gradiente nos proporciona informacion sobre los cambios de intens
         Este descriptor global se conoce como HOG 
             Histogram of oriented gradients
 
-2
+![](https://k60.kn3.net/2/2/9/C/9/C/2D8.png)
 
     Para conseguir esta descripcion global de la imagen
         el descriptor hog actua en 2 pasos diferentes
@@ -123,7 +123,7 @@ Sabemos que el gradiente nos proporciona informacion sobre los cambios de intens
         a su vez la representacio final al combinar los histogramas de las celdas
             captura informacion espacial de como estan idstribudos los gradientes en la img
             
-3
+![](https://k61.kn3.net/0/E/7/B/5/5/9CD.png)
 
 Calculo del histograma de orientaciones en una celda (PASO 1)
 
@@ -155,7 +155,7 @@ Calculo del histograma de orientaciones en una celda (PASO 1)
         Finalmente , el valor de uno de estos interv en el histograma final se obtiene
             acumulando la magnitud de todos estos gradientes asignados al intervalo
             
-4
+![](https://k60.kn3.net/6/F/9/E/F/E/B70.png)
 
 Este calculo del histograma se puede formalizar matematicamente 
     a partir de la expresion h(k)
@@ -176,7 +176,7 @@ Este calculo del histograma se puede formalizar matematicamente
     ej si tomamos para K=4 , este factor de asignacion valdra 1 
         para aquellos grad que esten entre 60 y 80 ,q son los limites de dicho intervalo
         
-5
+![](https://k60.kn3.net/3/8/5/D/1/1/F47.png)
 
 Este modelo de calculo de los histogramas de orientaciones
     parte del principio de asignar cada gradiente a un unico intervalo 
@@ -208,8 +208,10 @@ Este modelo de calculo de los histogramas de orientaciones
         conseguimso q cada gradiente contribuya no a un solo intervalo 
             sino a los 2 intervalos mas cercanos en funcion de su orientacion 
             
-6
-7
+![](https://k60.kn3.net/1/B/0/6/8/5/75F.png)
+
+![](https://k60.kn3.net/E/9/7/B/E/E/4BF.png)
+
 El calculo del histograma , se repite para todas las celdas en q se divide la img 
     de forma que para cada celda tenemos su correspondiente histograma
         en este histograma ,acumulamos para cada intervalo
@@ -217,7 +219,7 @@ El calculo del histograma , se repite para todas las celdas en q se divide la im
                 de todos aquellos gradientes q estan dentro de la celda
 
 
-8
+![](https://k61.kn3.net/D/4/C/B/B/A/AB4.png)
 
 Este esquema en el que cada gradiente contribuye unicamente al histograma de la celda q pertenece
     puede presentar el mismo tipo de problemas anteriores
@@ -244,14 +246,16 @@ Este esquema en el que cada gradiente contribuye unicamente al histograma de la 
         dde todos los pixeles de la img 
         para acabar obteniendo el valor concreto del histograma , para cada intervalo 
         
- 9       
+![](https://k60.kn3.net/3/7/D/B/8/7/CE4.png)
+      
 ### Cálculo del descriptor HOG
 
 Vamos a ver como se obtiene el vector con la representacion final del descriptor HOG
     a partir de los histogramas de orientacion calculados en cada celda en q se divide la imagen
     esta representacion final se encargara de agrupar y ordenar los histogramas en forma de bloques
         similar al desciprot LBP
- 11       
+
+![](https://k61.kn3.net/0/2/7/D/D/C/1E7.png)
  
 El punto de partida para obtener la representacion final del descriptor 
     son los histogramas de orientacion del gradiente q se calcula para cada celda
@@ -273,7 +277,7 @@ El punto de partida para obtener la representacion final del descriptor
                 una normalizacion local adaptada a cada zona de la img
                 por ello se introduce el concepto de bloque
                 
-12
+![](https://k61.kn3.net/B/C/5/4/F/5/E38.png)
 
 Un bloque es una agrupacion de varias celdas vecinas
     una config bastante habitual en HOG es usar bloques de 2 celdas horizontal y 2 vertical
@@ -290,8 +294,9 @@ Un bloque es una agrupacion de varias celdas vecinas
                     en bloques donde la intensidad sea constante en todo el bloq
                     es muy pequeño
                     
-13
-14
+![](https://k60.kn3.net/7/D/D/7/E/7/C5C.png)
+![](https://k60.kn3.net/D/0/F/0/B/6/EFC.png)
+
 Descriptor final
     Al igual que en el descriptor LBP los bloques se definen de manera que
         tengan un cierto solapamiento entre ellos
@@ -303,8 +308,9 @@ Descriptor final
     Entonces la representacion final del descriptr HOG se obtiene 
         concatenando la representacion normalizada de todos los bloques solapados 
         
-15
-16
+![](https://k61.kn3.net/B/7/B/6/E/E/88D.png)
+![](https://k61.kn3.net/3/F/C/1/7/0/8AE.png)
+
 De esta forma , cada celda contribuye a la representacion final de varios bloques 
     tantos como , celdas tengamos en cada bloque 
         en este caso 4 celdas por bloque 
@@ -315,7 +321,7 @@ De esta forma , cada celda contribuye a la representacion final de varios bloque
         
 Resumen de parametros de la version final del descriptor
 
-17
+![](https://k61.kn3.net/0/B/8/F/1/C/675.png)
 
     Tamaño de las celdas
         junto con el tam de la img de entrada nos determina el num de celdas q se puede colocar
