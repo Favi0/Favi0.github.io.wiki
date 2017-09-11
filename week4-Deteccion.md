@@ -245,3 +245,90 @@ Este esquema en el que cada gradiente contribuye unicamente al histograma de la 
         para acabar obteniendo el valor concreto del histograma , para cada intervalo 
         
  9       
+### Cálculo del descriptor HOG
+
+Vamos a ver como se obtiene el vector con la representacion final del descriptor HOG
+    a partir de los histogramas de orientacion calculados en cada celda en q se divide la imagen
+    esta representacion final se encargara de agrupar y ordenar los histogramas en forma de bloques
+        similar al desciprot LBP
+ 11       
+ 
+El punto de partida para obtener la representacion final del descriptor 
+    son los histogramas de orientacion del gradiente q se calcula para cada celda
+    uno de los objetivos de cualquiera descriptor
+        es conseguir la max invarianza posible en aquellas variaciones en la imagen de entrada
+            ya sean de iluminiacion , posicion , escala , aspecto ,etc
+            
+    vimos q al agrupar los grad en los histogramas se siguen ciertas estrategias 
+        q nos permiten obtener ciertas invarianzas a la localizacion y aspecto de los objetos
+        
+    Cuando tenemos cambio de iluminacion en la imagen 
+        la intensidad del gradiente cambiara 
+            se veran reljeados en los valores del histograma
+    
+    para minimizar estas diferencias en la descrip de las imgagenes sera conveniente 
+        normalizar los valores de los histogramas
+            para lograr q la magnitud global del gradiente sea similar en ambas imagenes
+            la normalizacion puede depender del ejemplo
+                una normalizacion local adaptada a cada zona de la img
+                por ello se introduce el concepto de bloque
+                
+12
+
+Un bloque es una agrupacion de varias celdas vecinas
+    una config bastante habitual en HOG es usar bloques de 2 celdas horizontal y 2 vertical
+    para cada bloque vamos a cojer los histogramas de cada celda
+        los concatenamos para obtener el vector con la representacion del bloque
+        
+    La normalizacion de los histogramas de realaza a nivel de bloque
+        es decir q se normaliza el vector resultado de normalizar todas las celdas
+        la normalizacion se obtiene dividiendo cada uno de los comp del vector
+            por su norma L2 ( raiz cuadrada de la suma de todas las comp al cuadrado )
+                garantizamos q la mag global del vector sera 1
+                minimizamos la diferencias debidas avar locales del contraste 
+                el valor epsilon de la formula se introduce para evitar divisiones por 0 
+                    en bloques donde la intensidad sea constante en todo el bloq
+                    es muy pequeño
+                    
+13
+14
+Descriptor final
+    Al igual que en el descriptor LBP los bloques se definen de manera que
+        tengan un cierto solapamiento entre ellos
+            la redundancia q se obtiene ayuda a conseguir un descriptor mas robusto ante
+                deformaciones y variaciones en la forma del objeto
+                
+    habitualmente los bloques se colocan con una separacion de una sola celda  entre ellos
+        tanto en el horizontal como el vertical 
+    Entonces la representacion final del descriptr HOG se obtiene 
+        concatenando la representacion normalizada de todos los bloques solapados 
+        
+15
+16
+De esta forma , cada celda contribuye a la representacion final de varios bloques 
+    tantos como , celdas tengamos en cada bloque 
+        en este caso 4 celdas por bloque 
+        
+    A pesar que el histograma basico de la celda sera el mismo en todos los bloques
+        como cada bloque aplicara una normalizacion diferente la cual depende de las celdas del bloq
+        la contribuc del histograma a cada uno de los bloques sera entonces diferente
+        
+Resumen de parametros de la version final del descriptor
+
+17
+
+    Tamaño de las celdas
+        junto con el tam de la img de entrada nos determina el num de celdas q se puede colocar
+    
+    Parametros q afectan como se cosntruyen los histogramas
+        Si se utiliza gradiente con signo o sin signo
+        numero de intervalos del histograma
+        numero de celdas por bloque 
+        
+    Todos estos parametros nos acaban determinando en numero de dimensiones final del descriptor
+        cuantos compoentens tiene el vector
+    
+    Se puede calcular como n=num_de_bloques*num_celdas/bloques*num_intervalos_Histogramas
+    el resultado final depende del numero de bloques q podamos colocar en la imagen
+        el numero de bloques se puede calcular en la dir horizontal y vertical con una formula
+        
