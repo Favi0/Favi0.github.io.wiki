@@ -535,6 +535,7 @@ La formulacion dual nos ayuda a solucionar el caso en q los datos no son linealm
 ![](https://k60.kn3.net/F/E/0/5/1/4/DF0.png)
 
 La segunda alternativa para datos no linealmente separables
+
     consiste en suavlaizar la condicion de margen
         e introducir tolerancia a errores de clasificacion
         se implementa en la formulacion matematica con la definicion de variables de holgura
