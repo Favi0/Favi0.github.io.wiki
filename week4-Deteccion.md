@@ -342,14 +342,14 @@ Resumen de parametros de la version final del descriptor
 
 Support vector machines - intuicion
 
-18
+![](https://k60.kn3.net/D/6/C/6/A/E/0C5.png)
 
     La regresion logisitca nos permitia distinguir de forma lineal lo que era un peaton de lo q no
         la solucion en un clasific lineal siempre es un hiperplano 
             permite separar las muestras en el espacio de caracteristicas en 2 regioens diferentes
             en el caso de 2D , la frontera sera una linea , para 3D un plano , mas dim un hiperplano
             
-19
+![](https://k60.kn3.net/C/5/6/9/C/9/CCE.png)
 
     no existe una unica manera de trazar estas lineas de separacion de hiperplanos entre clases
         en el caso concreto q tengamos 2 clases y 2D , podemos trazar de varias formas las lineas
@@ -363,7 +363,7 @@ Support vector machines - intuicion
             encuentran la frontera a partir de un cjto de entrenamiento suficientem representativo
                 ejemplos : regresion logistica, Redes neuronales , SVM
                 
-20
+![](https://k60.kn3.net/6/A/6/E/0/C/C6E.png)
 
 Las SVM son sistemas de clasificacion binarios 
     nos permiten distinguir entre 2 clases
@@ -374,7 +374,7 @@ Las SVM son sistemas de clasificacion binarios
         
     en el caso particular de 2D esta solucion sera una linea recta   
     
-21
+![](https://k60.kn3.net/D/E/7/C/5/8/FE1.png)
 
 ¿Como encontramos esta linea o hiperplano?
     a diferencia de los modelos generativos , la SVM no calcula la func de densidad de prob de clase
@@ -382,7 +382,7 @@ Las SVM son sistemas de clasificacion binarios
         solo tiene en cuenta un numero limitado de estas muestras del cjto de entrenamiento
             estas muestras se denominan VECTORES DE SOPORTES ( para cada clase q tengamos )
 
-22
+![](https://k61.kn3.net/7/4/A/3/0/0/45E.png)
 
 Los vectores de soporte son elegidos de manera que la distancia (el margen entre los planos)
     sea maximo , implica que buscamos enconrtar la region entre vectores de soportes
@@ -391,14 +391,14 @@ Los vectores de soporte son elegidos de manera que la distancia (el margen entre
         se puede decir q es una solucion a un problema de optimizacion 
             osea que queremos optimizar el margen entre las 2 clases 
             
-23 
+![](https://k60.kn3.net/0/5/F/7/A/D/79C.png) 
 
 Cualquier eleccion alternativa de los vectores de  soportes
     nos dara una soluc alternativa y dif al hiperplano q permiet separar las 2 clases
         pero si no esla soluc mas optima ,tendremos un margen mas estreceho 
             y tendremos un margen de seguridad menor en la clasif de muestras mas prox a la frontera entre clases
             
-24
+![](https://k60.kn3.net/B/F/4/D/E/3/929.png)
 
 Propiedades de las SVM    
 
@@ -407,14 +407,14 @@ Propiedades de las SVM
   1)  Si desplazamos los vectores de soportes , la solucion q se encuentra como result de la optimizacion del margen
         va a cambiar 
         
-25    
+![](https://k60.kn3.net/D/A/7/5/C/6/B58.png)
 
     2) como los Vectores de soporte son los unicos q contribuyen a la decision
         si desplazamos las muestras q no son vectores de soporte la soluc del SVM no cambia 
         
         esta propiedad lo hace robusto conrta el overfitting 
         
-26
+![](https://k61.kn3.net/B/D/0/C/7/B/7FC.png)
 
 nos podemos preguntar si este modelo no es lo suficientemente restrictivo 
     para ver si se pueden obtener buenos resultados en conjuntos reales
@@ -427,7 +427,7 @@ nos podemos preguntar si este modelo no es lo suficientemente restrictivo
             Transformando el espacio de caracteristicas en otro que SI lo es
                 esto se conoce como Kernel Trick
                 
-27
+![](https://k61.kn3.net/6/C/2/0/5/7/92A.png)
 
 Relajacion de la condicion de margen
     Implica q permitimos q algunas muestas esten dentro de la region q nos define el margen entre las 2 clases
@@ -436,7 +436,7 @@ Relajacion de la condicion de margen
             cierta tolerancia a errores de clasificacion
             esto implica el uso de variables de slack y factores de regularizacion 
             
-28
+![](https://k60.kn3.net/B/D/0/5/F/0/F0D.png)
 
 Para conjuntos que no son linealmente separables se usa el Kernel Trick
     mapeamos el cjto de caracteristicas desde el espacio de caracteristicas original
@@ -460,7 +460,7 @@ Como sabemos , la SVM es un clasificador lineal
             la funcion a optimizar es el margen 
         La soluc es aquella q nos proporc la reg mas amplia del espacio de caracters q nos permite separar ambas clases y esta limpia de muestras
         
-29
+![](https://k60.kn3.net/F/C/4/0/C/9/324.png)
 
 que el svm sea un clasif lineal quiere decir q existe un hiperplano solucion
     este hiper plano solucion W se puede expresar con un vector w' ortogonal al plano 
@@ -470,27 +470,29 @@ que el svm sea un clasif lineal quiere decir q existe un hiperplano solucion
         estos 2 son los q contienen los vectores de soporte de ambas clases
             se definen ambos hiperplanos con b=+1 (clases positivas) y b=-1 ( clases neg)
 
-30
+![](https://k61.kn3.net/E/D/3/B/3/4/091.png)
 
 la condicion de clasific implicara que una vez q aplicamos los parametros del hiperplano w2 a ñlas muestras positivas
     nos va a tener q dar un valor mayor que +1
     al aplicarlo a las muestras netgaivas nos dara un valor menor a -1
     por eso usamos las etiquetas y1 y y2 respectivamente
- 31   
+
+ ![](https://k60.kn3.net/A/9/4/6/5/D/7FD.png)
+
     la condicion de clasif implica q todas las muestras clasif correctamente tienen q estar
         situados en el espac de caract mas alla del margen
         el margen es la region amarilla
             se puede calcular con la distancia de los 2 hiperplanos h
             depende de los parametros w del hiperlanos 
             
-32
+![](https://k61.kn3.net/C/A/A/D/9/6/A58.png)
 
 Maximizar el margen es equivalente a minimizar el problema inverso
     dependera del prod escalar entre w' y w 
     cuando a la minimizacion le añadimos la cond de clasificacion 
         comprobamos q tranformamos el problema de clasif en un problema de optimizacion cuadratico
         
-33
+![](https://k60.kn3.net/9/5/2/2/7/5/CA0.png)
 
     la solucion de las SVM consiste en obtener los valores w y b q nos dan la solucion del hiperplan
         con w'x+b=0
@@ -501,7 +503,7 @@ Maximizar el margen es equivalente a minimizar el problema inverso
         esta solucion se puede plantear con una funcion auxiliar llamada Lagrangiano
             suma de la funcion q queremos optimizar + las reestricciones del problema x factores alfa (multiplicadores de lagrange)
             
-34
+![](https://k60.kn3.net/F/1/C/D/6/E/87D.png)
 
     obtenemos una nuva funcion theta
         cuya max sujeta a la condicion q hemos obtenido de la derivada respecto al param B
@@ -511,7 +513,8 @@ Maximizar el margen es equivalente a minimizar el problema inverso
     Entonces a partir del problema de optimizacion original ( SVM PRIMAL )
         obtemos un nuevo prob de optimizacion cuya solucion es la sol del svm
  
-35 
+![](https://k60.kn3.net/4/C/8/9/9/B/027.png)
+
 La formulacion dual nos ayuda a solucionar el caso en q los datos no son linealmente separables
     una solucion es dfinir una funcion de mapeo 
         que nos convierta el espacio original en un nuevo espacio de dim mayor
@@ -529,7 +532,7 @@ La formulacion dual nos ayuda a solucionar el caso en q los datos no son linealm
         estos kernel estandar tienen parametros , los cuales tendremos q ajustar para entrenamiento
             utilizando validacion cruzada 
             
-36
+![](https://k60.kn3.net/F/E/0/5/1/4/DF0.png)
 
 La segunda alternativa para datos no linealmente separables
     consiste en suavlaizar la condicion de margen
