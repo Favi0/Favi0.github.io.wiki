@@ -447,4 +447,104 @@ Para conjuntos que no son linealmente separables se usa el Kernel Trick
     
     no es necesario encontrar la transformacion entre espacios de caracteristicas 
         ya que la formulacion matematica del SVM nos facilita el trabajo
-            solo hay que definir el producto escalar del kernel      
+            solo hay que definir el producto escalar del kernel   
+  
+### Support Vector Machine - planteamiento matematico 
+
+Como sabemos , la SVM es un clasificador lineal
+    se basa en oprtimizar el margen a partir de los vectores de soporte
+    el margen nos describe una region del espacio de caract en el q no hay muestras 
+    el plano intermedio es la solucion del SVM
+    
+        La solucion se obtiene como la soluc de un problema de optimizacion 
+            la funcion a optimizar es el margen 
+        La soluc es aquella q nos proporc la reg mas amplia del espacio de caracters q nos permite separar ambas clases y esta limpia de muestras
+        
+29
+
+que el svm sea un clasif lineal quiere decir q existe un hiperplano solucion
+    este hiper plano solucion W se puede expresar con un vector w' ortogonal al plano 
+        y un coeficiente de interseccion b
+        
+    este hiperplano solc se obtiene como el hiperplano medio de otros 2 hiperplanos h+ y h-
+        estos 2 son los q contienen los vectores de soporte de ambas clases
+            se definen ambos hiperplanos con b=+1 (clases positivas) y b=-1 ( clases neg)
+
+30
+
+la condicion de clasific implicara que una vez q aplicamos los parametros del hiperplano w2 a ñlas muestras positivas
+    nos va a tener q dar un valor mayor que +1
+    al aplicarlo a las muestras netgaivas nos dara un valor menor a -1
+    por eso usamos las etiquetas y1 y y2 respectivamente
+ 31   
+    la condicion de clasif implica q todas las muestras clasif correctamente tienen q estar
+        situados en el espac de caract mas alla del margen
+        el margen es la region amarilla
+            se puede calcular con la distancia de los 2 hiperplanos h
+            depende de los parametros w del hiperlanos 
+            
+32
+
+Maximizar el margen es equivalente a minimizar el problema inverso
+    dependera del prod escalar entre w' y w 
+    cuando a la minimizacion le añadimos la cond de clasificacion 
+        comprobamos q tranformamos el problema de clasif en un problema de optimizacion cuadratico
+        
+33
+
+    la solucion de las SVM consiste en obtener los valores w y b q nos dan la solucion del hiperplan
+        con w'x+b=0
+        
+        para ellos hemos planteado el problema como la minimizacion de la funcion phi
+            suheta a la condicion de clasificacion
+            
+        esta solucion se puede plantear con una funcion auxiliar llamada Lagrangiano
+            suma de la funcion q queremos optimizar + las reestricciones del problema x factores alfa (multiplicadores de lagrange)
+            
+34
+
+    obtenemos una nuva funcion theta
+        cuya max sujeta a la condicion q hemos obtenido de la derivada respecto al param B
+            nos dara la solucion final del SVM
+            es otro problema de optimizacion denominado SVM DUAL
+            
+    Entonces a partir del problema de optimizacion original ( SVM PRIMAL )
+        obtemos un nuevo prob de optimizacion cuya solucion es la sol del svm
+ 
+35 
+La formulacion dual nos ayuda a solucionar el caso en q los datos no son linealmente separables
+    una solucion es dfinir una funcion de mapeo 
+        que nos convierta el espacio original en un nuevo espacio de dim mayor
+            con la esperanza de q los datos si sean linealmente separables
+            
+    como en la formulacion dual tenemos solamente productos escalares entre vectores
+        no es necesario definir explicitamente la funcion de mapeo
+        solamente es necesario definir un kernel q nos defina el prod escalar en el nuevo espacio
+            este kernel se puede agregar facilmente en la formulacion dual
+    
+    otra ventaja es que no es necesario definir para cada problema un kernel
+        existen kernel standars
+            kernel polinominal , kernel signomide , kernel de base radial ,etc
+        
+        estos kernel estandar tienen parametros , los cuales tendremos q ajustar para entrenamiento
+            utilizando validacion cruzada 
+            
+36
+
+La segunda alternativa para datos no linealmente separables
+    consiste en suavlaizar la condicion de margen
+        e introducir tolerancia a errores de clasificacion
+        se implementa en la formulacion matematica con la definicion de variables de holgura
+            estas variables dan cuenta de aquellos vect de soport q violan la cond de margen
+            se incorporan en la formulacion del problema 
+                como un nuevo factor a tener en cuenta en la fcion de minimzar
+    el impacto de la funcion de holgura en la formulacion queda modulado por el param C
+        parametro de regulacion q nos permite regular el equil entre maximizar el margen
+            y minimizar el error en las muestras de entrenamiento
+            
+        Cuando C es muy grande nos va a anular la aprox de margen suave
+            tendra q ser fijado de manera estandar con validac cruzada con un cjto de validacion
+    
+    En el problema dual , las variables de holgura nos implicara agregar una nueva inecuacion
+        modulara la contribucion de los vectores con alfa distinto de 0
+        en la solucion final no influye de manera critica ni las var de holguras ni C  
