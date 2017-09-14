@@ -10,3 +10,4 @@ Wiki de Favio
 
 ### Notas del curso de DeepLearning.ai 1 
 
+* [Semana 1](https://github.com/Favi0/Favi0.github.io/wiki/W1_DLAI1)
