@@ -41,3 +41,25 @@ Notacion
     de igual manera definimos un vector Y para las salidas de cada muestra
         cada columna es la salida de cada ejemplo
         tiene dimension 1xm
+
+### Regresion logistica
+
+Regresion logistica 
+3
+
+    es un algoritmo q se usa cuando la etiqueta de salida Y es de aprendizaje supervisado 1 o 0
+    
+    dado un input vector x
+        queremos un algoritmo que devuelva una prediccion y^
+            y^=P(y=1|x)
+                queremos que Y nos diga cual es la chance de que x sea un gato por ejemplo
+    
+    como x pertenece a R^Nx
+        entonces necesitamos los parametros de regresion logistica
+            w perteneciente a R^NX
+            B perteneciente a R
+            
+    y^ = w'x+b puede ser mayor que 1 o menor 0 , lo cual no tiene sentido 
+        se aplica entonces la sigmoidea a ese producto
+        
+    Se puede definir a Xo=1 para poder expresar la salida como la sigmoidea del producto de la transpuesta por X
