@@ -1,6 +1,7 @@
 ### Binary Classification
 
 Al implementar una red neuronal hay algunas tecnicas que son utiles
+
     si se tiene un training set de m ejemplos
         en ves de usar un for loop es mejor procesar todo el set con vectorizacion
     la organizacion se divide en una pasada forward y una pasada backwards
@@ -22,7 +23,9 @@ Regresion logistica
             es decir si es un gato  o NO
             
 Notacion
+
 2
+
     un par ordenado se representa como (x,y)
         X es Nx(longitud del vector de caract) dimensional
         y es 0 o 1 
