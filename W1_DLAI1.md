@@ -63,3 +63,27 @@ Regresion logistica
         se aplica entonces la sigmoidea a ese producto
         
     Se puede definir a Xo=1 para poder expresar la salida como la sigmoidea del producto de la transpuesta por X
+
+### Loss Function/ Cost Function
+
+4
+
+Para entrenar los parametros w y b de la regresion logistica
+    hay que definir una funcion de coste para emtrenar con el algoritmo
+    
+    sabemos que la salida de la regresion logistica es
+        y^=sigmoid(w'x+b)    siendo sigmoid(z)=1/(1+e^-z)
+    para aprender los parametros hay que contar con un conjunto de entrenamiento
+        nuestras predicciones en el training set deberan ser parecidas a lo que devuelve logistic reg
+   
+la funcion de perdida L es una funcion q se define para ver que tan buena es nuestra salida y^   
+    cuando la salida es Y 
+    debemos definir una funcion que sea no convexa cuando optimicemos 
+    en regresion logistica usamos L(Y^,y)=-(y *log(y^)+(1-y)*log(1-y^))
+        Si y=1 entonces L(y^,y)=-log(y^)    , queremos que y^ sea largo (no puede ser may q 1)
+        Si y=0 entonces L(y^,y)=-log(1-y^)  , queremos que y^sea chico (no puede ser menor q 0)
+        
+La funcion de perdida L se define sobre un solo ejemplo        
+    Definimos entonces la funcion de coste J para ver q tan buen desempeño sobre todo el cjto de entr
+    J(w,b)=1/m * sum L (y^,y) ; aplicado a cada training example 
+    
