@@ -1,12 +1,16 @@
 **Caracteristicas de Haar**
 
 * Son las q se utilizan en el detector de Haar
-    Se obtienen despues de aplicar por toda la img un monton de filtros
+
+    Se obtienen despues de aplicar por toda la img un monton de filtros.
+
     Los filtros de Haar son combinaciones de rectangulos adyacentes hor o vert
+
         Los rectangulos en negro dan contribucion positiva al resultado final
         Los rectangulos en blanco dan contribuc negativa al resultado final
     
     Al aplicarlo en una region de una imagen 
+
         el resultado final es la diferencia entre la suma de los px entre zonas 
         negra y blanca (suma de intensidades de los px )
         
@@ -42,14 +46,18 @@
     EL TAMAÑO DEL RECTANGULO NEGRO DEBE SER SIEMRPE = AL DEL RECT BLANCO
     
     Para esta img se pueden aplicar contando horizontal y vert 16 escalas 
+
         4 en la dir horizontal y 4 en la dir vertical
         
         7
         
     Cada escala se aplica en todas las posiciones posibles de la img 
+
         El resultado de aplicar cada filtro en cada escala y posicion 
             es una caracteristica de Haar
+
         La descripcion global de la img es la concatenacion de todas las caract
+
     Podemos deducir que la dimension del descriptor sera muy elevada
     
     8
@@ -57,8 +65,11 @@
 
 * El conjunto de filtros basicos visto hasta ahora se puede ampliar 
     obtenemos un mejor rendimiento 
+
     Se pueden obtener haciendo rotacion a los filtros basicos vistos
-        Podemos detectar caract a 45 grados y no solo en dir h y v 
+
+        Podemos detectar caract a 45 grados y no solo en dir h y v
+ 
     Otros filtros se añade modificando los q ya teniamos 
     
     10
