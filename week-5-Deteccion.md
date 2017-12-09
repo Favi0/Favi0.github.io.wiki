@@ -76,14 +76,15 @@
     
     Esto va a suponer ademas de mejorar el rendimiento , una mayor dim del descriptor 
 
-**Imagen Integral **
 
-Imagen Integral
+
+**Imagen Integral**
 
 Introduciremos el concepto de img integral
+
+
     es una manera de poder calcular cada caracteristica de forma eficiente
     el calculo de un numero elevado de caracteristica dejara de ser un prob
-    
     
     La imagen integral es una transformacion de la img original
         nos dara una nueva img del mismo tamaño
