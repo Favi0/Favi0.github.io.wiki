@@ -136,3 +136,124 @@ El concepto de img integral se puede aplicar a cualquier otro descriptor q acumu
             pierde robustez.. 
             
     19 
+
+**ADABOOST**
+
+El detector que vamos a ver se basa en generar un conjunto muy elevado de caract de Haar
+    Adaboost nos va a permitir tratar de forma eficiente con el num elevado de caracteristicas
+    durante el proceso de aprendizaje para acabar con un clasificador robusto q utilice solo
+    un subcjto de estas caracteristicas
+    
+    Adaboost no se basa de optimizar de forma explicita los parametros q se obtienen de una funcion
+    como el caso de la regresion logistica/SVM q nos permite separar ejemplos + de -
+    
+    La idea de adaboost es q la frontera de clasificacion no se encuentra a partir de una f parametirca
+    sino como resultado de combinar un cjto de clasificadores muy simple
+        El rendimiento individual por separado de estos clasif simples no sera muy elevado
+            Solo tiene que ser ligeramente mejor que los q nos daria una clasif aleatoria
+        
+    Para aprender estos clasificadores , el peso q se dara a cada ejemplo sera diferente
+        Dependera de los pasos de clasificacion q se aprendieron hasta ese momento
+            Para cada clasificador simpel q se va a aprender 
+                Se va a incrementar el peso de aquellos ejemplos mal clasificados anteriorm
+                Se va a disminuir el peso de los ejemplos bien clasificados 
+                
+        De esta forma se fuerza a los clasificadores simples a centrarse en los ejemplos q 
+        no hemos sido capaces de clasif en los pasos anteriores y de esta forma aumentamos la
+        variedad de clasif 
+        
+    20
+    
+    Los clasificadores simples se van a combinar en un clasificador global
+        Tomando las fronetras de decision aprendidas antes en cada clasificador
+        La zona donde la mayoria de los clasif simples nos dan clasif positiva
+            quedan etiquetas como zona positiva
+        Las zonas donde la mayoria de los clasif simples nos dan clasificac negativa
+            quedan etiquetas como zona negativa 
+            
+    Entonces obtenemos una frontera que no es lineal como en la reg log o SVM   
+        q nos permite separar perfectamente las muestras pos de las neg 
+
+Clasificador Debil
+
+EN la terminologia de Adaboost , cada clasificador simple es lo que se denomina un clasif debil
+    POdra tomar diferentes formas
+    Arbol de decision binario de profundidad 1 
+        se calcula una funcion de caracteristica para cada img de entrada 
+            se planta un umbral para decidir los ejemplos pos de los negativos
+                con un parametro alfa para distinguir de la funcion inversa  
+            nos da como resultado un clasificador 
+            
+    21
+    
+    Cada clasificador debil se basa en una unica caracteristica de Haar 
+        Significa q esta fcion de caracter de la img va a ser el resultado de evaluar un
+        filtro de haar en una pos y ocn una escala determinadas
+    
+    Fijada la caracteristica , los parametros q nos determinan la decision son 2
+        el umbral , y el signo de la decision
+        para fijarlos hay q analizar de forma exaustiva todos los valores posibles del umbral
+            para acabar seleccionando el q tengau n error de clasif minimo 
+            
+    22
+    
+    Ej podemos ordenar las muestras de entrenamiento en funcion del valor de la caract de haar
+        una vez ordenada evaluamos todos lso valores posbles del umbral , calcular el error de clasif para cada uno de ellos y seleccionar el que tenga un error minimo
+        
+    El error relativo se puede calular sumando el peso de cada jemplo mal clasificado
+        y divdiendo en el num total de ejm    
+        
+    Asi, vamos evaluando todos los umbrales moviendo la frontera de dec hacia la derecha
+    
+    23 
+    24
+    
+    Luego de evaluar todos los umbrales posibles a la derecha 
+        vemos q el umbral con menos error es el de umbral=40 y e=33%
+      
+     25
+     
+     
+Seleccion de caracteristicas
+
+
+    En una img vamos a calcular muchas caracteristicas de Haar
+    Adaboost nos ayudara para seleccionar las mas relevantes
+    en Cada iteracion vamos a entrenar un clasificador debil diferente para cada caract de Haar
+        Cada clasif debil se entrenara igual que antes
+            ordenar la muestra en funcion de la caracteristica 
+            seleccionar el umbral q nso da menor error de clasif 
+            
+    26
+    
+    De esta forma cada caracteristica nso dara un clasif diferente, cada uno con un error diferente
+    
+    Al final como resultado de la iteracion del proceso de aprendizaje 
+        nos quedamos con el clasificador debil asociado a la caracteristica q tenga un error minimo
+        
+    De eseta forma a la vez q aprendemos los parametros de un nuevo clasif debil
+        tambien estamos seleccionando una unica caracteristica de haar de las muchas a disposicion
+        
+Ponderacion de los ejemplos de aprendizaje
+
+    Despues de aprender cada nuevo clasificador se deben actualiar los pesos
+        Adaboost es un proceso iterativo,en cada iteracion se aprende un clasif debil
+            el peso se actualiza en funcion del peso en la iteracion anterior y de un favor 
+            de actualizacion q dependera del error de clasif del ultimo clasif debil aprendido
+            Podemos suponer que ese error sera siempre menor a 0.5
+                al considerarse mejor q un clasif aleatorio
+    27            
+            En los casos q haya error de clasificacion , el factor sera mayor a 1 
+            En los casos q haya buena clasificacion , el factor sera menor a 1
+        
+    
+Combinacion de clasifiacodres debiles en un clasif global fuerte
+
+    Adabost en un proceso iterativo
+    el numero de iteraciones se fija con la variable T 
+    
+    28
+    
+    El clasificador final es el signo de la suma de todos los clasificadores aprendidos 
+    al final del numero de iteraciones T por un factor de ponderacion alfa
+    
